@@ -15,6 +15,7 @@ pnpm-debug.log*
 .env.staging.local
 .env.production
 *.env
+*.md
 
 # Build outputs and generated files
 dist/
