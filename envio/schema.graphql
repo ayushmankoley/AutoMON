@@ -1,0 +1,80 @@
+type Pool @entity {
+  id: ID!
+  address: String!
+  token0: String!
+  token1: String!
+  fee: BigInt!
+  tickSpacing: Int!
+  createdAt: BigInt!
+  liquidity: BigInt!
+  volumeUSD: BigDecimal!
+}
+
+type Token @entity {
+  id: ID!
+  address: String!
+  symbol: String!
+  name: String!
+  decimals: Int!
+  totalSupply: BigInt!
+}
+
+type SniperStrategy @entity {
+  id: ID!
+  user: String!
+  minLiquidity: BigInt!
+  pairedAsset: String!
+  investmentAmount: BigInt!
+  maxPoolsPerDay: Int!
+  isActive: Boolean!
+  armedAt: BigInt!
+  executions: [SniperExecution!]! @derivedFrom(field: "strategy")
+}
+
+type SniperExecution @entity {
+  id: ID!
+  strategy: SniperStrategy!
+  user: String!
+  pool: String!
+  amountIn: BigInt!
+  amountOut: BigInt!
+  executedAt: BigInt!
+  txHash: String!
+  gasUsed: BigInt!
+  gasPrice: BigInt!
+}
+
+type DCAStrategy @entity {
+  id: ID!
+  user: String!
+  sourceToken: String!
+  targetToken: String!
+  amount: BigInt!
+  frequency: BigInt!
+  isActive: Boolean!
+  armedAt: BigInt!
+  executions: [DCAExecution!]! @derivedFrom(field: "strategy")
+}
+
+type DCAExecution @entity {
+  id: ID!
+  strategy: DCAStrategy!
+  user: String!
+  amountIn: BigInt!
+  amountOut: BigInt!
+  executedAt: BigInt!
+  txHash: String!
+  gasUsed: BigInt!
+  gasPrice: BigInt!
+}
+
+type User @entity {
+  id: ID!
+  address: String!
+  sniperStrategies: [SniperStrategy!]! @derivedFrom(field: "user")
+  dcaStrategies: [DCAStrategy!]! @derivedFrom(field: "user")
+  totalSniped: BigInt!
+  totalInvested: BigDecimal!
+  totalDCATrades: Int!
+  totalDCAVolume: BigDecimal!
+}

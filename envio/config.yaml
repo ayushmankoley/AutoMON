@@ -1,0 +1,30 @@
+name: automon-indexer
+description: AutoMON DeFi automation platform indexer
+networks:
+  - id: 41454  # Monad testnet
+    rpc_config:
+      url: https://testnet-rpc.monad.xyz  # Monad testnet RPC
+    start_block: 0  # Will be updated to deployment block
+    contracts:
+      - name: UniswapV3Factory
+        address:
+          - 0x961235a9020b05c44df1026d956d1f4d78014276  # Uniswap V3 Factory
+        handler: ./src/EventHandlers.ts
+        events:
+          - event: PoolCreated(address indexed token0, address indexed token1, uint24 indexed fee, int24 tickSpacing, address pool)
+      - name: AutoMON_Registry
+        address:
+          - 0xEBba4BAc24A3d92C887B02e0871bAC321EdCCC42  # Will be updated after deployment
+        handler: ./src/EventHandlers.ts
+        events:
+          - event: SniperArmed(address indexed user, uint256 minLiquidity, address pairedAsset, uint256 investmentAmount, uint256 maxPoolsPerDay)
+          - event: SniperRevoked(address indexed user)
+          - event: DCAArmed(address indexed user, address sourceToken, address targetToken, uint256 amount, uint256 frequency)
+          - event: DCARevoked(address indexed user)
+      - name: AutoMON_Executor
+        address:
+          - 0x74ecC284f4f91228Ad76c181B15592597facAC37 # Will be updated after deployment
+        handler: ./src/EventHandlers.ts
+        events:
+          - event: SniperExecuted(address indexed user, address indexed pool, uint256 amountIn, uint256 amountOut)
+          - event: DCAExecuted(address indexed user, uint256 amountIn, uint256 amountOut)

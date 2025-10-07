@@ -1,0 +1,20 @@
+{
+  "name": "automon-indexer",
+  "version": "1.0.0",
+  "description": "Envio indexer for AutoMON DeFi automation platform",
+  "main": "index.js",
+  "scripts": {
+    "dev": "envio dev",
+    "build": "envio build",
+    "deploy": "envio deploy",
+    "test": "envio test",
+    "start": "envio start"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "envio": "^2.30.1"
+  }
+}

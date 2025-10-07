@@ -1,0 +1,212 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.staging.local
+.env.production
+*.env
+
+# Build outputs and generated files
+dist/
+build/
+out/
+.next/
+.nuxt/
+.cache/
+.parcel-cache/
+.vercel/
+.envio/
+generated/
+
+# Foundry / Solidity
+artifacts/
+cache/
+out/
+broadcast/
+deployments/
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.envio/logs/
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+.nyc_output
+
+# nyc test coverage
+.nyc_output
+
+# Dependency directories
+jspm_packages/
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# parcel-bundler cache (https://parceljs.org/)
+.cache
+.parcel-cache
+
+# Next.js build output
+.next
+
+# Nuxt.js build / generate output
+.nuxt
+dist
+
+# Gatsby files
+.cache/
+public
+
+# Storybook build outputs
+.out
+.storybook-out
+
+# Temporary folders
+tmp/
+temp/
+
+# Local development files
+*.local
+.env.local
+
+# Contract deployment artifacts
+deployments/
+broadcast/
+
+# Hardhat
+artifacts/
+cache/
+
+# Foundry
+out/
+cache/
+broadcast/
+
+# Envio
+.envio/
+generated/
+envio-config.json
+envio-deploy-temp/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Keys and certificates
+*.key
+*.pem
+*.crt
+*.cer
+*.p12
+*.pfx
+
+# Private keys and sensitive data
+private_key.txt
+wallet_key.txt
+mnemonic.txt
+
+# Testing
+test-results/
+test-coverage/
+junit.xml
+
+# Documentation builds
+docs/build/
+docs/.vuepress/dist/
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Archives and compressed files
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Windows executables
+*.exe
+*.dll
+*.lib
+
+# macOS
+*.dmg
+*.app
+
+# Linux
+*.deb
+*.rpm
+
+# Package manager lock files (uncomment if you want to ignore them)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# Local development scripts
+scripts/local/
+*.sh.tmp
+
+# Deployment artifacts
+deployment-artifacts/
